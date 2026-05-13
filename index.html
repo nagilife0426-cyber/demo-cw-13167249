@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Code × Python 自動化デモ | なぎ</title>
+<style>
+  :root {
+    --accent: #6c47ff;
+    --bg: #0f0f13;
+    --card: #1a1a24;
+    --border: #2a2a3a;
+    --text: #e8e8f0;
+    --muted: #888899;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+  }
+  header {
+    background: linear-gradient(135deg, #1a0a3a 0%, #0f0f20 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 48px 24px 40px;
+    text-align: center;
+  }
+  header .badge {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+  }
+  header h1 { font-size: 2rem; font-weight: 800; margin-bottom: 8px; }
+  header p { color: var(--muted); font-size: 1.05rem; }
+  .container { max-width: 900px; margin: 0 auto; padding: 40px 24px; }
+  .section-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+  .card h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #c8b8ff;
+  }
+  .card p { color: var(--muted); font-size: 0.93rem; margin-bottom: 14px; }
+  pre {
+    background: #0d0d18;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    overflow-x: auto;
+    font-size: 0.82rem;
+    line-height: 1.6;
+  }
+  code { font-family: 'Fira Code', 'Consolas', monospace; }
+  .tag {
+    display: inline-block;
+    background: #2a1a4a;
+    color: #a090ff;
+    font-size: 11px;
+    padding: 2px 10px;
+    border-radius: 4px;
+    margin-right: 6px;
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+  }
+  .stat-card .num {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--accent);
+  }
+  .stat-card .label { color: var(--muted); font-size: 0.85rem; margin-top: 4px; }
+  .highlight { color: #a0e0ff; }
+  footer {
+    text-align: center;
+    padding: 32px;
+    color: var(--muted);
+    font-size: 0.85rem;
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
+  }
+  .comment { color: #6b6b8a; }
+  .kw { color: #c792ea; }
+  .str { color: #c3e88d; }
+  .func { color: #82aaff; }
+  .num-c { color: #f78c6c; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge">Portfolio Demo</div>
+  <h1>🤖 Claude Code × Python 自動化</h1>
+  <p>Claude Codeを活用した業務自動化の実装事例集</p>
+  <p style="margin-top:8px; font-size:0.9rem; color:#a090ff;">なぎ｜自動化×AI制作 / クラウドワークス応募デモ</p>
+</header>
+
+<div class="container">
+
+  <!-- 実績サマリー -->
+  <div class="section-title">📊 実績サマリー</div>
+  <div class="grid" style="margin-bottom:40px;">
+    <div class="stat-card">
+      <div class="num">5+</div>
+      <div class="label">自動化システム構築・運用中</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">95%</div>
+      <div class="label">業務工数削減（最大事例）</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">GAS / Python</div>
+      <div class="label">主力技術スタック</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">Claude Code</div>
+      <div class="label">Max契約・日常運用中</div>
+    </div>
+  </div>
+
+  <!-- Demo 1: Claude API × Python データ処理 -->
+  <div class="section-title">🐍 Demo 1: Claude API × Python データ自動処理</div>
+  <div class="card">
+    <h3>CSVデータ → AI分析 → レポート自動生成</h3>
+    <p>Claude APIをPythonから呼び出し、CSVデータをAIが分析してMarkdownレポートを自動生成するスクリプト。<br>Claude Codeで5分以内に実装した実例です。</p>
+    <span class="tag">Python</span><span class="tag">Claude API</span><span class="tag">CSV処理</span><span class="tag">自動レポート</span>
+    <pre><code><span class="comment"># claude_csv_analyzer.py — Claude Codeで生成したデモスクリプト</span>
+<span class="kw">import</span> anthropic
+<span class="kw">import</span> csv, json
+<span class="kw">from</span> pathlib <span class="kw">import</span> Path
+
+<span class="kw">def</span> <span class="func">analyze_csv_with_claude</span>(csv_path: str, question: str) -> str:
+    <span class="str">"""CSVデータをClaudeに渡して分析・レポート生成"""</span>
+
+    <span class="comment"># CSVを読み込んで文字列化</span>
+    rows = []
+    <span class="kw">with</span> open(csv_path, encoding=<span class="str">'utf-8'</span>) <span class="kw">as</span> f:
+        reader = csv.DictReader(f)
+        <span class="kw">for</span> row <span class="kw">in</span> reader:
+            rows.append(row)
+
+    csv_text = json.dumps(rows[:50], ensure_ascii=<span class="kw">False</span>, indent=<span class="num-c">2</span>)
+
+    <span class="comment"># Claude APIで分析</span>
+    client = anthropic.Anthropic()
+    response = client.messages.create(
+        model=<span class="str">"claude-haiku-4-5"</span>,
+        max_tokens=<span class="num-c">1024</span>,
+        messages=[{
+            <span class="str">"role"</span>: <span class="str">"user"</span>,
+            <span class="str">"content"</span>: <span class="func">f</span><span class="str">"""以下のCSVデータを分析してください。
+
+データ:
+{csv_text}
+
+質問: {question}
+
+Markdownで分析レポートを出力してください。"""</span>
+        }]
+    )
+    <span class="kw">return</span> response.content[<span class="num-c">0</span>].text
+
+<span class="comment"># 実行例</span>
+<span class="kw">if</span> __name__ == <span class="str">"__main__"</span>:
+    result = <span class="func">analyze_csv_with_claude</span>(
+        <span class="str">"sales_data.csv"</span>,
+        <span class="str">"月別の売上トレンドと改善点を教えてください"</span>
+    )
+    Path(<span class="str">"report.md"</span>).write_text(result, encoding=<span class="str">'utf-8'</span>)
+    <span class="func">print</span>(<span class="str">"✅ レポート生成完了: report.md"</span>)</code></pre>
+  </div>
+
+  <!-- Demo 2: GAS 自動化 -->
+  <div class="section-title">📊 Demo 2: Google Apps Script 業務自動化</div>
+  <div class="card">
+    <h3>スプレッドシート → 自動集計 → LINE通知</h3>
+    <p>実際に業務で運用中のGASスクリプト（抜粋）。日次でデータを集計してLINEに自動通知。<br>Claude Codeで要件を渡して実装、現在も稼働中。</p>
+    <span class="tag">Google Apps Script</span><span class="tag">LINE API</span><span class="tag">自動集計</span><span class="tag">トリガー設定</span>
+    <pre><code><span class="comment">// daily_report.gs — Claude Codeで生成・運用中のGASスクリプト</span>
+<span class="kw">function</span> <span class="func">sendDailyReport</span>() {
+  <span class="kw">const</span> sheet = SpreadsheetApp
+    .<span class="func">getActiveSpreadsheet</span>()
+    .<span class="func">getSheetByName</span>(<span class="str">'日次データ'</span>);
+
+  <span class="kw">const</span> today = <span class="kw">new</span> <span class="func">Date</span>();
+  <span class="kw">const</span> dateStr = Utilities.<span class="func">formatDate</span>(today, <span class="str">'Asia/Tokyo'</span>, <span class="str">'M/d'</span>);
+
+  <span class="comment">// 当日データを抽出</span>
+  <span class="kw">const</span> data = sheet.<span class="func">getDataRange</span>().<span class="func">getValues</span>();
+  <span class="kw">const</span> todayRows = data.<span class="func">filter</span>(row =>
+    Utilities.<span class="func">formatDate</span>(row[<span class="num-c">0</span>], <span class="str">'Asia/Tokyo'</span>, <span class="str">'M/d'</span>) === dateStr
+  );
+
+  <span class="comment">// 合計を計算</span>
+  <span class="kw">const</span> total = todayRows.<span class="func">reduce</span>((sum, row) => sum + (row[<span class="num-c">2</span>] || <span class="num-c">0</span>), <span class="num-c">0</span>);
+
+  <span class="comment">// LINEに通知</span>
+  <span class="kw">const</span> message = <span class="str">`📊 ${dateStr} 日次レポート\n\n`</span>
+    + <span class="str">`件数: ${todayRows.length}件\n`</span>
+    + <span class="str">`合計: ${total.toLocaleString()}円`</span>;
+
+  <span class="func">sendLineMessage</span>(message);
+}
+
+<span class="comment">// 毎日18時に自動実行するトリガー設定</span>
+<span class="kw">function</span> <span class="func">setupTrigger</span>() {
+  ScriptApp.<span class="func">newTrigger</span>(<span class="str">'sendDailyReport'</span>)
+    .<span class="func">timeBased</span>().<span class="func">everyDays</span>(<span class="num-c">1</span>).<span class="func">atHour</span>(<span class="num-c">18</span>).<span class="func">create</span>();
+}</code></pre>
+  </div>
+
+  <!-- Demo 3: AWS Lambda 自動化 -->
+  <div class="section-title">☁️ Demo 3: AWS Lambda × Claude API 自動化</div>
+  <div class="card">
+    <h3>S3イベント → Lambda → Claude処理 → 通知</h3>
+    <p>S3にファイルがアップロードされたら自動でClaudeが内容を解析し、結果をSlack/LINEに送るサーバーレス自動化パイプライン。</p>
+    <span class="tag">AWS Lambda</span><span class="tag">S3</span><span class="tag">Python</span><span class="tag">Claude API</span><span class="tag">サーバーレス</span>
+    <pre><code><span class="comment"># lambda_handler.py — S3トリガー × Claude自動処理</span>
+<span class="kw">import</span> boto3, anthropic, json, os
+
+<span class="kw">def</span> <span class="func">lambda_handler</span>(event, context):
+    <span class="comment"># S3からファイル取得</span>
+    s3 = boto3.<span class="func">client</span>(<span class="str">'s3'</span>)
+    bucket = event[<span class="str">'Records'</span>][<span class="num-c">0</span>][<span class="str">'s3'</span>][<span class="str">'bucket'</span>][<span class="str">'name'</span>]
+    key    = event[<span class="str">'Records'</span>][<span class="num-c">0</span>][<span class="str">'s3'</span>][<span class="str">'object'</span>][<span class="str">'key'</span>]
+
+    obj  = s3.<span class="func">get_object</span>(Bucket=bucket, Key=key)
+    text = obj[<span class="str">'Body'</span>].<span class="func">read</span>().<span class="func">decode</span>(<span class="str">'utf-8'</span>)[:3000]
+
+    <span class="comment"># Claudeで解析</span>
+    client = anthropic.Anthropic(api_key=os.environ[<span class="str">'ANTHROPIC_API_KEY'</span>])
+    result = client.messages.create(
+        model=<span class="str">"claude-haiku-4-5"</span>,
+        max_tokens=<span class="num-c">512</span>,
+        messages=[{<span class="str">"role"</span>: <span class="str">"user"</span>,
+                   <span class="str">"content"</span>: <span class="func">f</span><span class="str">"以下のファイルを要約して重要点を3つ抽出:\n{text}"</span>}]
+    )
+    summary = result.content[<span class="num-c">0</span>].text
+
+    <span class="comment"># 結果をSNSで通知</span>
+    sns = boto3.<span class="func">client</span>(<span class="str">'sns'</span>)
+    sns.<span class="func">publish</span>(
+        TopicArn=os.environ[<span class="str">'SNS_TOPIC_ARN'</span>],
+        Message=<span class="func">f</span><span class="str">"📄 {key}\n\n{summary}"</span>,
+        Subject=<span class="str">"ファイル解析完了"</span>
+    )
+    <span class="kw">return</span> {<span class="str">"statusCode"</span>: <span class="num-c">200</span>, <span class="str">"body"</span>: <span class="str">"OK"</span>}</code></pre>
+  </div>
+
+  <!-- Claude Code活用ワークフロー -->
+  <div class="section-title">⚡ Claude Codeを使った開発ワークフロー</div>
+  <div class="card">
+    <h3>実際の作業フロー（伴走・コーチングで提供できること）</h3>
+    <p>Claude Codeを使って「要件を言葉で伝える → 動くコードが出来上がる」フローを一緒に体験します。</p>
+    <span class="tag">Claude Code</span><span class="tag">ペアプログラミング</span><span class="tag">要件定義サポート</span>
+    <pre><code><span class="comment"># Claude Codeでの典型的なやり取り例</span>
+
+<span class="comment"># ユーザーの依頼:</span>
+<span class="str">"""
+毎朝9時にGoogleカレンダーから今日の予定を取得して
+Slackに投稿するPythonスクリプトを作って
+"""</span>
+
+<span class="comment"># Claude Codeが即座に生成するもの:</span>
+<span class="comment">#   1. Google Calendar API認証設定手順</span>
+<span class="comment">#   2. 完全なPythonスクリプト（エラー処理込み）</span>
+<span class="comment">#   3. cron設定コマンド（launchd / crontab）</span>
+<span class="comment">#   4. Slack Webhook設定手順</span>
+<span class="comment">#   → 実装時間: 約15〜30分</span>
+
+<span class="comment"># 伴走セッションで対応できる作業例:</span>
+tasks = [
+    <span class="str">"RやPythonでのデータ処理スクリプト作成"</span>,
+    <span class="str">"AWS Lambda / GCPのサーバーレス関数設定"</span>,
+    <span class="str">"Google Apps Scriptによるスプレッドシート自動化"</span>,
+    <span class="str">"Claude API / OpenAI APIの統合実装"</span>,
+    <span class="str">"要件定義書・技術仕様書の作成支援"</span>,
+    <span class="str">"既存コードのデバッグ・リファクタリング"</span>,
+]</code></pre>
+  </div>
+
+  <!-- CTA -->
+  <div class="card" style="text-align:center; background: linear-gradient(135deg, #1a0a3a, #0f1a2a); border-color: var(--accent);">
+    <h3 style="font-size:1.3rem; color:#e0d0ff; margin-bottom:12px;">🚀 一緒に作業しませんか？</h3>
+    <p style="margin-bottom:0;">Claude Codeを使って、あなたのやりたい自動化を実現します。<br>初回セッションで現在のタスクをお聞きし、すぐに動き始められます。</p>
+  </div>
+
+</div>
+
+<footer>
+  なぎ｜自動化×AI制作 — クラウドワークス案件デモページ（ID: 13167249）
+</footer>
+
+</body>
+</html>
